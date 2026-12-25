@@ -49,7 +49,7 @@ nav a:hover,nav a.on,.lang button.on{color:var(--ink)}
 .pair{margin-bottom:clamp(56px,8vw,120px);align-items:start}
 h2{font-size:clamp(36px,5vw,64px);line-height:1;font-weight:600;letter-spacing:-.025em;margin:0}
 .head{padding-block:clamp(40px,6vw,88px) clamp(28px,4vw,56px);align-items:end}
-.head>div{grid-column:1/span 6}.head>p{grid-column:8/-1;margin:0;color:var(--mute);font-size:17px}
+.head>div{grid-column:1/span 6}.head>p,.head>div+div{grid-column:8/-1;margin:0;color:var(--mute);font-size:17px}.head>div+div p{margin:0}
 .kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
 .plates{display:grid;gap:clamp(12px,1.6vw,20px);padding-bottom:80px}
 .row{display:flex;gap:clamp(12px,1.6vw,20px);align-items:flex-start}
@@ -117,7 +117,7 @@ footer .links{display:flex;gap:4px 20px;flex-wrap:wrap}footer a:hover{color:var(
     <div class="wrap">
       <div class="grid head">
         <div><div class="kicker" id="s-cat"></div><h2 id="s-title"></h2></div>
-        <p id="s-text"></p>
+        <div><p id="s-text"></p><p id="s-link" style="margin-top:14px"></p></div>
       </div>
       <div class="plates" id="plates"></div>
       <div class="next"><a href="#home"><span data-l="en">← All work</span><span data-l="ru">← Все работы</span></a><a id="s-next" href="#"></a></div>
@@ -126,6 +126,13 @@ footer .links{display:flex;gap:4px 20px;flex-wrap:wrap}footer a:hover{color:var(
       <div class="lb-top"><span id="lb-count"></span><button id="lb-x" aria-label="Close">×</button></div>
       <div class="lb-stage"><img id="lb-img" alt=""></div>
       <div class="lb-bot"><button id="lb-prev" aria-label="Previous">←</button><button id="lb-next" aria-label="Next">→</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-stories">
+    <div class="wrap">
+      <div class="grid head"><div><div class="kicker">Storytelling</div><h2><span data-l="en">Photo Stories</span><span data-l="ru">Фотоистории</span></h2></div><p><span data-l="en">Long-form visual stories about people, made over days spent together.</span><span data-l="ru">Большие визуальные истории о людях — снятые за дни, проведённые вместе.</span></p></div>
+      <div class="pubs" id="stories"></div>
     </div>
   </section>
 
@@ -167,8 +174,8 @@ let LANG='en';
 try{LANG=localStorage.getItem('lang')||''}catch(e){}
 if(LANG!=='en'&&LANG!=='ru')LANG=/^ru/i.test(navigator.language||'')?'ru':'en';
 const t=x=>x&&typeof x==='object'?(x[LANG]||x.en):x;
-const UI={en:{work:'Work',pubs:'Publications',about:'About',contact:'Contact',read:'Read →',photo:'Photography',close:'Close',prev:'Previous',next:'Next',sel:'Selected works'},
-          ru:{work:'Работы',pubs:'Публикации',about:'Обо мне',contact:'Контакты',read:'Читать →',photo:'Фотография',close:'Закрыть',prev:'Назад',next:'Вперёд',sel:'Избранные работы'}};
+const UI={en:{work:'Work',stories:'Stories',view:'View the story →',pubs:'Publications',about:'About',contact:'Contact',read:'Read →',photo:'Photography',close:'Close',prev:'Previous',next:'Next',sel:'Selected works'},
+          ru:{work:'Работы',stories:'Фотоистории',view:'Смотреть историю →',pubs:'Публикации',about:'Обо мне',contact:'Контакты',read:'Читать →',photo:'Фотография',close:'Закрыть',prev:'Назад',next:'Вперёд',sel:'Избранные работы'}};
 const u=k=>UI[LANG][k];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -199,17 +206,22 @@ const S=[
   imgs:['ice-1','ice-2']},
  {id:'central-america',title:{en:'Central America',ru:'Центральная Америка'},cat:{en:'Travel',ru:'Путешествия'},year:'',
   text:{en:'Nicaragua and Guatemala: a concrete cathedral square in Managua, volcanoes at night and at dawn, birds in the canopy.',ru:'Никарагуа и Гватемала: бетонная площадь у собора в Манагуа, вулканы ночью и на рассвете, птицы в кронах.'},
-  imgs:['ca-1','ca-2','ca-3','ca-4','ca-5','ca-6','ca-7']}
+  imgs:['ca-1','ca-2','ca-3','ca-4','ca-5','ca-6','ca-7']},
+ {id:'lida',story:true,title:{en:'Lida. At the Resort',ru:'Лида. На курорте'},cat:{en:'Photo Stories',ru:'Фотоистории'},year:'',
+  text:{en:'The A. P. Borodin sanatorium in Soligalich. Lidia Osipovna recites poetry on her walks, goes to treatments, meals and dances — and tells the story of her hard life. Made during Sergey Maksimishin’s masterclass.',ru:'Санаторий имени А. П. Бородина в Солигаличе. Лидия Осиповна читает стихи на прогулках, ходит на процедуры, обеды и танцы — и рассказывает о своей непростой жизни. Проект снят на мастер-классе Сергея Максимишина.'},
+  link:{url:'https://les.media/articles/701578-',label:{en:'Read the full story on LES →',ru:'Читать историю полностью на LES →'}},
+  imgs:['lida-2', 'lida-3', 'lida-5', 'lida-6', 'lida-7', 'lida-8', 'lida-9', 'lida-11', 'lida-12', 'lida-13', 'lida-14', 'lida-15', 'lida-16', 'lida-18', 'lida-19', 'lida-20', 'lida-21', 'lida-22', 'lida-23', 'lida-24', 'lida-25', 'lida-26', 'lida-27', 'lida-28', 'lida-29', 'lida-31']}
 ];
 /* place captions shown in the full-screen viewer */
 const CAP={'ca-1':{en:'Managua, Nicaragua',ru:'Манагуа, Никарагуа'},'ca-2':{en:'Guatemala',ru:'Гватемала'},'ca-3':{en:'Guatemala',ru:'Гватемала'},'ca-4':{en:'Guatemala',ru:'Гватемала'},'ca-5':{en:'Guatemala',ru:'Гватемала'},'ca-6':{en:'Guatemala',ru:'Гватемала'},'ca-7':{en:'Guatemala',ru:'Гватемала'},'tn-1':{en:'Zanzibar',ru:'Занзибар'},'tn-2':{en:'Zanzibar',ru:'Занзибар'},'tn-3':{en:'Saint Martin',ru:'Сен-Мартен'},'tn-4':{en:'Saint Martin',ru:'Сен-Мартен'},'tn-5':{en:'Saint Martin',ru:'Сен-Мартен'},'tn-6':{en:'Trinidad and Tobago',ru:'Тринидад и Тобаго'}};
-const AR={"ca-1":1.5,"ca-2":1.5,"ca-3":1.5,"ca-4":1.5,"ca-5":0.667,"ca-6":1.5,"ca-7":1.5,"ice-1":1.5,"ice-2":1.5,"inner-1":2.525,"inner-2":1.5,"jbw-1":1.5,"jbw-2":1.5,"jbw-3":1.5,"jc-1":0.666,"jc-2":1.5,"jc-3":1.5,"jc-4":1.5,"namib-1":1.5,"namib-2":1.5,"namib-3":1.5,"namib-4":1.5,"namib-5":1.5,"spb-1":1.5,"spb-2":1.5,"spb-3":1.5,"stone-1":1.5,"stone-2":1.5,"stone-3":1.5,"tn-1":1.5,"tn-2":1.5,"tn-3":1.564,"tn-4":1.5,"tn-5":1.458,"tn-6":1.778,"venice-1":1.5,"venice-2":1.5,"venice-3":1.5,"venice-4":0.666,"venice-5":1.581,"venice-6":1.5,"venice-7":1.5,"venice-8":1.494,"venice-9":1.5};
+const AR={"lida-2":1.5,"lida-3":1.5,"lida-5":1.341,"lida-6":1.5,"lida-7":1.5,"lida-8":1.5,"lida-9":1.5,"lida-11":1.5,"lida-12":1.5,"lida-13":1.5,"lida-14":1.5,"lida-15":1.5,"lida-16":1.5,"lida-18":1.5,"lida-19":1.5,"lida-20":1.5,"lida-21":1.5,"lida-22":1.5,"lida-23":1.5,"lida-24":1.5,"lida-25":1.5,"lida-26":1.5,"lida-27":1.5,"lida-28":1.5,"lida-29":1.5,"lida-31":1.5,"ca-1":1.5,"ca-2":1.5,"ca-3":1.5,"ca-4":1.5,"ca-5":0.667,"ca-6":1.5,"ca-7":1.5,"ice-1":1.5,"ice-2":1.5,"inner-1":2.525,"inner-2":1.5,"jbw-1":1.5,"jbw-2":1.5,"jbw-3":1.5,"jc-1":0.666,"jc-2":1.5,"jc-3":1.5,"jc-4":1.5,"namib-1":1.5,"namib-2":1.5,"namib-3":1.5,"namib-4":1.5,"namib-5":1.5,"spb-1":1.5,"spb-2":1.5,"spb-3":1.5,"stone-1":1.5,"stone-2":1.5,"stone-3":1.5,"tn-1":1.5,"tn-2":1.5,"tn-3":1.564,"tn-4":1.5,"tn-5":1.458,"tn-6":1.778,"venice-1":1.5,"venice-2":1.5,"venice-3":1.5,"venice-4":0.666,"venice-5":1.581,"venice-6":1.5,"venice-7":1.5,"venice-8":1.494,"venice-9":1.5};
 const ar=n=>AR[n]||1.5;
 /* rows per series: 1 = full width, 2 or 3 = side by side */
-const LAYOUT={'acqua-alta':[2,1,2,1,3],namib:[1,2,2],'japan-bw':[1,1,2],'japan-colour':[2,2],petersburg:[1,2],stone:[1,2],'travel-notes':[1,2,1,2],iceland:[1,1],'central-america':[1,1,2,2,1]};
+const LAYOUT={'acqua-alta':[2,1,2,1,3],namib:[1,2,2],'japan-bw':[1,1,2],'japan-colour':[2,2],petersburg:[1,2],stone:[1,2],'travel-notes':[1,2,1,2],iceland:[1,1],'central-america':[1,1,2,2,1],lida:[1,2,1,2,2,1,3,1,2,1,2,1,2,1,2,1,1]};
 function rowsOf(s){const L=LAYOUT[s.id],P=[1,2,1,3],out=[];let i=0,k=0;
   while(i<s.imgs.length){let n=L?(L[k]||1):P[k%P.length];n=Math.min(n,s.imgs.length-i);out.push(s.imgs.slice(i,i+n));i+=n;k++}return out}
 const PUBS=[
+ {img:'lida-2',src:'LES · 2026',title:'Лида. На курорте',note:{en:'Photo story, in Russian · photographs and video by Sonja Belle',ru:'Фотоистория · фото и видео Сони Белле'},url:'https://les.media/articles/701578-'},
  {img:'pub-culturalelab',src:{en:'Culturale Lab · 2026 · Book',ru:'Culturale Lab · 2026 · Книга'},title:'100 Photos of Europe',note:{en:'Printed book · photograph «Inner Landscape». Also selected for Culturale Lab’s black & white showcase',ru:'Печатная книга · фотография «Inner Landscape». Также вошла в чёрно-белую подборку Culturale Lab'},url:'https://culturalelab.com/100-photos-of-europe/',cta:{en:'About the book →',ru:'О книге →'}},
  {img:'pub-perito-mozambique',src:'Perito · 2020',title:'Как съездить в Мозамбик и вернуться живым',note:{en:'Travelogue, in Russian · text by Roman Nester',ru:'Травелог · текст Романа Нестера'},url:'https://perito.media/posts/mozambique-tuda-i-obratno'},
  {img:'pub-rt-altai',src:'Russian Tourism · 2021',title:'«Господи, как же сложно!» Зимний Алтай',note:{en:'Travelogue, in Russian · text by Roman Nester · photographs credited to Sofia Belle',ru:'Травелог · текст Романа Нестера · фото Софьи Белле'},url:'https://www.russiantourism.ru/main/main_27829.html'}
@@ -218,14 +230,16 @@ const SLOT=['w1','w2','w3','w4'];
 
 function renderStatic(){
   document.documentElement.lang=LANG;
-  $('#nav').innerHTML=`<a href="#home" data-v="home">${u('work')}</a><a href="#publications" data-v="publications">${u('pubs')}</a><a href="#about" data-v="about">${u('about')}</a><a href="#about" data-v="contact">${u('contact')}</a>`;
+  $('#nav').innerHTML=`<a href="#home" data-v="home">${u('work')}</a><a href="#stories" data-v="stories">${u('stories')}</a><a href="#publications" data-v="publications">${u('pubs')}</a><a href="#about" data-v="about">${u('about')}</a><a href="#about" data-v="contact">${u('contact')}</a>`;
   const card=(s,i)=>{const n=s.cover||s.imgs[0];return `<a class="work ${SLOT[i%4]}" href="#${s.id}"><div class="ph"><img loading="${i<2?'eager':'lazy'}" src="img/${n}.jpg" alt="${esc(t(s.title))}" style="aspect-ratio:${ar(n)}"></div><div class="cap"><div><span class="num">${String(i+1).padStart(2,'0')} —</span><b>${esc(t(s.title))}</b><small>${esc(t(s.cat))}</small></div><span>${esc(s.year)}</span></div></a>`};
   let h='';
-  for(let i=0;i<S.length;i+=2){
-    if(i>0)h+=`<div class="rule">${u('sel')} / ${String(i+1).padStart(2,'0')}–${String(Math.min(i+2,S.length)).padStart(2,'0')}</div>`;
-    h+=`<div class="grid pair">${S.slice(i,i+2).map((s,k)=>card(s,i+k)).join('')}</div>`;
+  const W=S.filter(x=>!x.story);
+  for(let i=0;i<W.length;i+=2){
+    if(i>0)h+=`<div class="rule">${u('sel')} / ${String(i+1).padStart(2,'0')}–${String(Math.min(i+2,W.length)).padStart(2,'0')}</div>`;
+    h+=`<div class="grid pair">${W.slice(i,i+2).map((s,k)=>card(s,i+k)).join('')}</div>`;
   }
   $('#works').innerHTML=h;
+  $('#stories').innerHTML=S.filter(x=>x.story).map(s=>`<article class="pub"><a href="#${s.id}"><img loading="lazy" src="img/${s.cover||s.imgs[0]}.jpg" alt="${esc(t(s.title))}"></a><div class="src">${esc(t(s.cat))} · ${s.imgs.length}</div><h3>${esc(t(s.title))}</h3><div class="src" style="margin:0">${esc(t(s.text))}</div><a class="go" href="#${s.id}">${u('view')}</a></article>`).join('');
   $('#pubs').innerHTML=PUBS.map(p=>`<article class="pub"><a href="${esc(p.url)}" target="_blank" rel="noopener"><img loading="lazy" src="img/${p.img}.jpg" alt="${esc(t(p.title))}"></a><div class="src">${esc(t(p.src))}</div><h3>${esc(t(p.title))}</h3><div class="src" style="margin:0">${esc(t(p.note))}</div><a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t(p.cta)||u('read'))}</a></article>`).join('');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.set===LANG));
   $('#lb-x').setAttribute('aria-label',u('close'));$('#lb-prev').setAttribute('aria-label',u('prev'));$('#lb-next').setAttribute('aria-label',u('next'));
@@ -247,21 +261,23 @@ function show(keepScroll){
   lbClose();
   const h=location.hash.slice(1)||'home';
   const s=S.find(x=>x.id===h);
-  const v=s?'series':(['about','publications'].includes(h)?h:'home');
+  const v=s?'series':(['about','publications','stories'].includes(h)?h:'home');
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
-  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(s?'home':v)));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(s?(s.story?'stories':'home'):v)));
   if(s){
     const idx=S.indexOf(s);
-    $('#s-cat').textContent=String(idx+1).padStart(2,'0')+' — '+t(s.cat)+(s.year?' · '+s.year:'');
+    const Wl=S.filter(x=>!!x.story===!!s.story),wi=Wl.indexOf(s);
+    $('#s-cat').textContent=(s.story?'':String(wi+1).padStart(2,'0')+' — ')+t(s.cat)+(s.year?' · '+s.year:'');
+    $('#s-link').innerHTML=s.link?`<a class="go" href="${esc(s.link.url)}" target="_blank" rel="noopener">${esc(t(s.link.label))}</a>`:'';
     $('#s-title').textContent=t(s.title);$('#s-text').textContent=t(s.text);
     let k=0;
     $('#plates').innerHTML=rowsOf(s).map(r=>`<div class="row${r.length===1?' one':''}">${r.map(n=>{const a=ar(n),i=k++;
       const st=r.length===1?`width:min(100%,calc(86vh*${a}));aspect-ratio:${a}`:`flex:${a} 1 0;aspect-ratio:${a}`;
       return `<button class="pb" data-i="${i}" style="${st}" aria-label="${esc(t(s.title))} ${i+1}"><img loading="${i?'lazy':'eager'}" src="img/${n}.jpg" alt="${esc(t(s.title))}, ${i+1}"></button>`}).join('')}</div>`).join('');
     lbSet=s;
-    const n=S[(idx+1)%S.length];$('#s-next').href='#'+n.id;$('#s-next').textContent=String(S.indexOf(n)+1).padStart(2,'0')+' — '+t(n.title)+' →';
+    if(s.story){$('#s-next').href='#stories';$('#s-next').textContent=u('stories')+' →'}else{const n=Wl[(wi+1)%Wl.length];$('#s-next').href='#'+n.id;$('#s-next').textContent=String(Wl.indexOf(n)+1).padStart(2,'0')+' — '+t(n.title)+' →'}
     document.title=t(s.title)+' — Sonja Belle';
-  } else document.title=({about:u('about')+' — ',publications:u('pubs')+' — '}[v]||'')+'Sonja Belle — '+u('photo');
+  } else document.title=({about:u('about')+' — ',publications:u('pubs')+' — ',stories:u('stories')+' — '}[v]||'')+'Sonja Belle — '+u('photo');
   if(!keepScroll)window.scrollTo(0,0);
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.set;try{localStorage.setItem('lang',LANG)}catch(e){}renderStatic();show(true)}));
