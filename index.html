@@ -73,6 +73,7 @@ body.lock{overflow:hidden}
 .next a:last-child{font-weight:500}
 .pubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:56px clamp(16px,2vw,28px);padding-bottom:100px}
 .pub img{aspect-ratio:5/3;object-fit:cover}
+.noimg{aspect-ratio:5/3;display:grid;place-items:center;background:#E9E6E0;color:var(--ink);font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.01em;text-align:center;padding:16px}
 .pub .src{color:var(--mute);font-size:14px;margin-top:14px}
 .pub h3{font-size:22px;line-height:1.2;font-weight:500;margin:4px 0 8px;text-wrap:balance}
 .go{display:inline-block;padding:8px 0;border-bottom:1px solid var(--ink);line-height:1.2;margin-top:8px}
@@ -229,7 +230,10 @@ const PUBS=[
  {img:'lida-2',src:'LES · 2026',title:'Лида. На курорте',note:{en:'Photo story, in Russian · photographs and video by Sonja Belle',ru:'Фотоистория · фото и видео Сони Белле'},url:'https://les.media/articles/701578-'},
  {img:'pub-culturalelab',src:{en:'Culturale Lab · 2026 · Book',ru:'Culturale Lab · 2026 · Книга'},title:'100 Photos of Europe',note:{en:'Printed book · photograph «Inner Landscape». Also selected for Culturale Lab’s black & white showcase',ru:'Печатная книга · фотография «Inner Landscape». Также вошла в чёрно-белую подборку Culturale Lab'},url:'https://culturalelab.com/100-photos-of-europe/',cta:{en:'About the book →',ru:'О книге →'}},
  {img:'pub-perito-mozambique',src:'Perito · 2020',title:'Как съездить в Мозамбик и вернуться живым',note:{en:'Travelogue, in Russian · text by Roman Nester',ru:'Травелог · текст Романа Нестера'},url:'https://perito.media/posts/mozambique-tuda-i-obratno'},
- {img:'pub-rt-altai',src:'Russian Tourism · 2021',title:'«Господи, как же сложно!» Зимний Алтай',note:{en:'Travelogue, in Russian · text by Roman Nester · photographs credited to Sofia Belle',ru:'Травелог · текст Романа Нестера · фото Софьи Белле'},url:'https://www.russiantourism.ru/main/main_27829.html'}
+ {img:'pub-rt-altai',src:'Russian Tourism · 2021',title:'«Господи, как же сложно!» Зимний Алтай',note:{en:'Travelogue, in Russian · text by Roman Nester · photographs credited to Sofia Belle',ru:'Травелог · текст Романа Нестера · фото Софьи Белле'},url:'https://www.russiantourism.ru/main/main_27829.html'},
+ {img:'',pub:'The Guardian',src:'The Guardian Australia · Getty Images / EyeEm',title:{en:'Readers share stories of school refusal in Australia',ru:'Истории о школьном отказе в Австралии'},note:{en:'Photograph: children drawing on a playground, from above',ru:'Фото: дети рисуют на детской площадке, вид сверху'},url:'https://a4.org.au/index.php/node/2489'},
+ {img:'',pub:'ScienceAlert',src:'ScienceAlert · Getty Images / EyeEm',title:{en:'Expert panel paves the way for Pfizer COVID vaccine for young children',ru:'Вакцина Pfizer для детей 5–11 лет: решение экспертов'},note:{en:'Lead photograph',ru:'Главная фотография статьи'},url:'https://www.sciencealert.com/fda-panel-has-recommended-pfizer-vaccine-for-children-ages-5-to-11'},
+ {img:'',pub:'France Culture',src:'France Culture · Getty Images / EyeEm',title:{en:'Du terrain de billes aux jeux mixtes: une histoire de la cour de récréation',ru:'История школьного двора: от игры в шарики до общих игр'},note:{en:'Lead photograph, in French',ru:'Главная фотография, материал на французском'},url:'https://www.franceculture.fr/histoire/du-terrain-de-billes-aux-jeux-mixtes-une-histoire-de-la-cour-de-recreation'}
 ];
 const SLOT=['w1','w2','w3','w4'];
 
@@ -245,7 +249,7 @@ function renderStatic(){
   }
   $('#works').innerHTML=h;
   $('#stories').innerHTML=S.filter(x=>x.story).map(s=>`<article class="pub"><a href="#${s.id}"><img loading="lazy" src="img/${s.cover||s.imgs[0]}.jpg" alt="${esc(t(s.title))}"></a><div class="src">${esc(t(s.cat))} · ${s.imgs.length}</div><h3>${esc(t(s.title))}</h3><div class="src" style="margin:0">${esc(t(s.text))}</div><a class="go" href="#${s.id}">${u('view')}</a></article>`).join('');
-  $('#pubs').innerHTML=PUBS.map(p=>`<article class="pub"><a href="${esc(p.url)}" target="_blank" rel="noopener"><img loading="lazy" src="img/${p.img}.jpg" alt="${esc(t(p.title))}"></a><div class="src">${esc(t(p.src))}</div><h3>${esc(t(p.title))}</h3><div class="src" style="margin:0">${esc(t(p.note))}</div><a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t(p.cta)||u('read'))}</a></article>`).join('');
+  $('#pubs').innerHTML=PUBS.map(p=>`<article class="pub"><a href="${esc(p.url)}" target="_blank" rel="noopener">${p.img?`<img loading="lazy" src="img/${p.img}.jpg" alt="${esc(t(p.title))}">`:`<div class="noimg">${esc(p.pub)}</div>`}</a><div class="src">${esc(t(p.src))}</div><h3>${esc(t(p.title))}</h3><div class="src" style="margin:0">${esc(t(p.note))}</div><a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t(p.cta)||u('read'))}</a></article>`).join('');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.set===LANG));
   $('#lb-x').setAttribute('aria-label',u('close'));$('#lb-prev').setAttribute('aria-label',u('prev'));$('#lb-next').setAttribute('aria-label',u('next'));
 }
